@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Company Dashboard</title> 
+{% endblock head %}
+
+{% block body %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4"> <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('company_dashboard')}}">Company Portal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#companyNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="companyNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="{{url_for('company_dashboard')}}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('create_drive') }}">Post a Job</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('company_manage_drives') }}">Manage Drives</a>
+        </li>
+      </ul>
+      <a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Welcome, {{ comp.name }}</h2>
+        <a href="{{url_for('create_drive')}}" class="btn btn-primary">+ Create Placement Drive</a>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Active Drives</h5>
+                    <h2 class="card-text">{{ active_drives }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Applicants</h5>
+                    <h2 class="card-text">{{ total_appli }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Shortlisted Students</h5>
+                    <h2 class="card-text">{{ total_short_appli }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Your Recent Placement Drives</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Students Applied</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if drives_with_counts %}
+                        {% for drive, count in drives_with_counts %}
+                        <tr>
+                            <td>{{ drive.job_title }}</td>
+                            <td>{{ drive.deadline.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                <span class="badge {% if drive.status == 'approved' %}bg-success{% elif drive.status == 'pending' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                                    {{ drive.status|title }}
+                                </span>
+                            </td>
+                            <td>{{ count }}</td>
+                            <td>
+                                {% if drive.status == 'approved' or drive.status == 'closed' %}
+                                    <a href="{{ url_for('company_manage_applications', drive_id=drive.id) }}" class="btn btn-sm btn-outline-primary">View Applicants</a>
+                                {% else %}
+                                    <span class="text-muted small">Awaiting Approval</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">No placement drives created yet.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

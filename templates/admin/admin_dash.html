@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Admin Dashboard</title>
+{% endblock head %}
+
+{% block body %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{url_for('admin_dashboard')}}">Placement Admin</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{url_for('admin_dashboard')}}">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{url_for('manage_companies')}}">Manage Companies</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{url_for('manage_students')}}">Manage Students</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{url_for('manage_drives')}}">Manage Drives</a>
+                </li>
+            </ul>
+            
+            <a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-4">Welcome, Admin</h2>
+
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Students</h5>
+                    <h2 class="card-text">{{total_students}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Approved Companies</h5>
+                    <h2 class="card-text">{{total_comps}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Placement Drives</h5>
+                    <h2 class="card-text">{{total_drives}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-dark bg-light mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Applications</h5>
+                    <h2 class="card-text">{{total_appli}}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-1">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 text-dark fw-bold">Pending Company Approvals</h5>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Company Name</th>
+                                <th>Industry</th>
+                                <th>HR Contact</th>
+                                <th>Website</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if pend_comp %}
+                                {% for comp in pend_comp %}
+                                <tr>
+                                    <td class="ps-4 fw-bold">{{ comp.name }}</td>
+                                    <td>{{ comp.industry }}</td>
+                                    <td>{{ comp.hr_contact }}</td>
+                                    <td>{{ comp.website }}</td>
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <form action="{{url_for('accept_company', comp_id=comp.id)}}" method="POST">
+                                                <button type="submit" class="btn btn-sm btn-success px-3">Approve</button>
+                                            </form>
+                                            <form action="{{url_for('reject_company', comp_id=comp.id)}}" method="POST">
+                                                <button type="submit" class="btn btn-sm btn-danger px-3">Reject</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No pending company requests.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow-sm border-1">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 text-dark fw-bold">Pending Drive Approvals</h5>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Job Title</th>
+                                <th>Company</th>
+                                <th>Salary (LPA)</th>
+                                <th>Deadline</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if pend_drives %}
+                                {% for drive, company in pend_drives %}
+                                <tr>
+                                    <td class="ps-4 fw-bold">{{ drive.job_title }}</td>
+                                    <td>{{ company.name }}</td>
+                                    <td>{{ drive.salary_range }}</td>
+                                    <td>{{ drive.deadline.strftime('%Y-%m-%d') }}</td>
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <form action="{{url_for('accept_drive', drive_id=drive.id)}}" method="POST">
+                                                <button type="submit" class="btn btn-sm btn-success px-3">Approve</button>
+                                            </form>
+                                            <form action="{{url_for('reject_drive', drive_id=drive.id)}}" method="POST">
+                                                <button type="submit" class="btn btn-sm btn-danger px-3">Reject</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">No pending drive requests.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

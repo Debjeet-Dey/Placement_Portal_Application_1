@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Company Registration</title>
+{% endblock head %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <a href="{{ url_for('home') }}" class="text-decoration-none text-muted fw-bold"> <- Back to Home</a>
+            </div>
+            <div class="card ">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0 text-center">Company Registration</h4>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form method="POST" action="{{url_for('company_register')}}">
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-control" name="company_name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">HR Contact</label>
+                            <input type="text" class="form-control" name="hr_contact" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Industry</label>
+                            <select name="industry" class="form-select" required>
+                                <option value="" selected disabled>Select Industry</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Finance & Banking">Finance & Banking</option>
+                                <option value="Consulting">Consulting</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="E-Commerce">E-Commerce</option>
+                                <option value="Automotive">Automotive</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Website</label>
+                            <input type="url" name="website" class="form-control" placeholder="https://company.com" required/>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Register</button>
+                        </div>
+
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-decoration-none">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

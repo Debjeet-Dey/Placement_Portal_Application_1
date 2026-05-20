@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Application History</title> 
+{% endblock head %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('student_dashboard')}}">Placement Portal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studentNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="studentNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('student_dashboard')}}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('student_profile') }}">My Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('application_history') }}">History</a>
+        </li>
+      </ul>
+      <a href="{{url_for('logout')}}" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Placement History</h2>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Job Title</th>
+                        <th>Applied Date</th>
+                        <th>Drive Status</th>
+                        <th>My Application Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if history %}
+                        {% for app, drive, company in history %}
+                        <tr>
+                            <td class="fw-bold">{{ company.name }}</td>
+                            <td>{{ drive.job_title }}</td>
+                            <td>{{ app.date.strftime('%Y-%m-%d') }}</td>
+                            
+                            <td>
+                                <span class="badge 
+                                    {% if drive.status == 'approved' %}bg-success
+                                    {% elif drive.status == 'rejected' %}bg-danger
+                                    {% elif drive.status == 'closed' %}bg-secondary
+                                    {% else %}bg-warning text-dark{% endif %}">
+                                    {{ drive.status|title }}
+                                </span>
+                            </td>
+                            
+                            <td>
+                                <span class="badge 
+                                    {% if app.status == 'selected' %}bg-success
+                                    {% elif app.status == 'shortlisted' %}bg-info text-dark
+                                    {% elif app.status == 'rejected' %}bg-danger
+                                    {% else %}bg-secondary{% endif %}">
+                                    {{ app.status|title }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">No placement drives found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock body %}

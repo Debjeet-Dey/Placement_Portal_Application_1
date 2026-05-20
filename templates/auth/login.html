@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Login - Placement Portal</title>
+{% endblock head %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="mb-3">
+                <a href="{{ url_for('home') }}" class="text-decoration-none text-muted fw-bold"> <- Back to Home</a>
+            </div>
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0 text-center">Login</h4>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form method="POST" action="{{url_for('login')}}">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Login</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-2 text-muted">Don't have an account?</p>
+                        <a href="{{url_for('student_register')}}" class="btn btn-sm btn-outline-primary me-2">Register as Student</a>
+                        <a href="{{url_for('company_register')}}" class="btn btn-sm btn-outline-success">Register as Company</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

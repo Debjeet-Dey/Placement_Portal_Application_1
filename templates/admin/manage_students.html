@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Manage Students - Admin</title>
+{% endblock head %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{url_for('admin_dashboard')}}">Placement Admin</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+      <div class="collapse navbar-collapse" id="adminNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{{url_for('admin_dashboard')}}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link " href="{{ url_for('manage_companies') }}">Manage Companies</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{url_for('manage_students')}}">Manage Students</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{url_for('manage_drives')}}">Manage Drives</a></li>
+        </ul>
+        <a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
+      </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Students</h2>
+        
+        <form action="{{url_for('manage_students')}}" class="d-flex align-items-center">
+            <input class="form-control me-2" type="search" name="search" placeholder="Search Name/ID/Email" value="{{ search_query or '' }}">
+            <button class="btn btn-dark me-2" type="submit">Search</button>
+            
+            <a href="{{url_for('manage_students')}}" class="btn btn-outline-primary text-nowrap">Show All</a>
+        </form>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>CGPA</th>
+                        <th>Skills</th>
+                        <th>Resume</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if students %}
+                        {% for stud, user in students %}
+                        <tr class="{% if user.blacklist %}table-danger{% endif %}">
+                            <td>{{ stud.id }}</td>
+                            <td>{{ stud.name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ stud.dept }}</td>
+                            <td>{{ stud.cgpa }}</td>
+                            <td>{{ stud.skills }}</td>
+                            <td><a href="{{ stud.resume }}" target="_blank" class="btn btn-sm btn-outline-info">View
+                                Resume</a></td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="{{ url_for('admin_edit_student', stud_id=stud.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                    
+                                    {% if user.blacklist %}
+                                        <form method="POST" action="{{url_for('unblacklist_student', stud_id=stud.id) }}"><button type="submit" class="btn btn-sm btn-secondary">Remove Blacklist</button></form>
+                                    {% else %}
+                                        <form method="POST" action="{{url_for('blacklist_student', stud_id=stud.id) }}"><button type="submit" class="btn btn-sm btn-danger">Blacklist</button></form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">No students found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock body %}

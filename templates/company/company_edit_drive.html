@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Edit Drive - Company</title> 
+{% endblock head %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('company_dashboard')}}">Company Portal</a>
+    <div class="collapse navbar-collapse" id="companyNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{{url_for('company_dashboard')}}">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('create_drive') }}">Post a Job</a></li>
+        <li class="nav-item"><a class="nav-link active" href="{{ url_for('company_manage_drives') }}">Manage Drives</a></li>
+      </ul>
+      <a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Edit Placement Drive</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('company_edit_drive', drive_id=drive.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label for="job_title" class="form-label">Job Title</label>
+                            <input type="text" class="form-control" id="job_title" name="job_title" value="{{ drive.job_title }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="job_desc" class="form-label">Job Description</label>
+                            <textarea class="form-control" id="job_desc" name="job_desc" rows="3" required>{{ drive.job_desc }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Required Skills</label>
+                            <input type="text" class="form-control" id="skills" name="skills" placeholder="e.g. Python, Flask, SQL" value="{{ drive.skills }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="experience" class="form-label">Experience Required</label>
+                            <input type="text" class="form-control" id="experience" name="experience" placeholder="e.g. 0-2 Years, Fresher" value="{{ drive.experience }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="salary_range" class="form-label">Salary Range</label>
+                            <input type="text" class="form-control" id="salary_range" name="salary_range" placeholder="e.g. 6 LPA - 8 LPA" value="{{ drive.salary_range }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="elig" class="form-label">Eligibility Criteria</label>
+                            <textarea class="form-control" id="elig" name="elig" rows="2" required>{{ drive.elig }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="deadline" class="form-label">Application Deadline</label>
+                            <input type="date" class="form-control" id="deadline" name="deadline" value="{{ drive.deadline.strftime('%Y-%m-%d') }}" required>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('company_manage_drives') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success text-white">Update Drive</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

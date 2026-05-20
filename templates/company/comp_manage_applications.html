@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>View Applicants - Company</title>
+{% endblock head %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('company_dashboard')}}">Company Portal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#companyNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="companyNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('company_dashboard')}}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('create_drive') }}">Post a Job</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('company_manage_drives') }}">Manage Drives</a>
+        </li>
+      </ul>
+      <a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Applicants for: {{ drive.job_title }}</h2>
+        </div>
+        <a href="{{ url_for('company_manage_drives') }}" class="btn btn-outline-secondary">&larr; Back to Drives</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date Applied</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>CGPA</th>
+                        <th>Skills</th>
+                        <th>Resume</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if app_details %}
+                    {% for app, student, user in app_details %}
+                    <tr>
+                        <td>{{ app.date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.dept }}</td>
+                        <td>{{ student.cgpa }}</td>
+                        <td>{{ student.skills }}</td>
+                        <td>
+                            <a href="{{ student.resume }}" target="_blank" class="btn btn-sm btn-outline-info">View Resume</a>
+                        </td>
+                        <td>
+                            <span class="badge 
+                                    {% if app.status == 'selected' %}bg-success
+                                    {% elif app.status == 'shortlisted' %}bg-info text-dark
+                                    {% elif app.status == 'rejected' %}bg-danger
+                                    {% else %}bg-secondary{% endif %}"> {{ app.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('company_update_appli_status', app_id=app.id) }}"
+                                class="d-flex align-items-center">
+                                <select name="new_status" class="form-select form-select-sm me-2" style="width: 130px;">
+                                    <option value="applied" {% if app.status=='applied' %}selected{% endif %}>Applied</option>
+                                    <option value="shortlisted" {% if app.status=='shortlisted' %}selected{% endif %}>Shortlisted</option>
+                                    <option value="selected" {% if app.status=='selected' %}selected{% endif %}>Selected</option>
+                                    <option value="rejected" {% if app.status=='rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">No students have applied to this drive yet.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock body %}

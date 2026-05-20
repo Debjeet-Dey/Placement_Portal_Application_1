@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>My Profile</title>
+{% endblock head %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{url_for('student_dashboard')}}">Placement Portal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studentNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="studentNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('student_dashboard')}}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('student_profile') }}">My Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('application_history') }}">History</a>
+        </li>
+      </ul>
+      <a href="{{url_for('logout')}}" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0 text-center">Manage Profile</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{{ url_for('student_profile') }}" method="POST">
+                        
+                        <h5 class="mb-3 text-muted border-bottom pb-2">Personal Information</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control bg-light" value="{{ student.name }}" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control bg-light" value="{{ user.email }}" disabled>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Department</label>
+                            <input type="text" class="form-control bg-light" value="{{ student.dept }}" disabled>
+                        </div>
+                        
+                        <h5 class="mb-3 text-primary border-bottom pb-2 mt-4">Editable Details</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="cgpa" class="form-label fw-bold">Current CGPA</label>
+                                <input type="number" step="0.01" class="form-control" id="cgpa" name="cgpa" value="{{ student.cgpa }}" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="skills" class="form-label fw-bold">Top Skills</label>
+                                <input type="text" class="form-control" id="skills" name="skills" value="{{ student.skills }}" placeholder="e.g. Python, Flask, SQL" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="resume" class="form-label fw-bold">Resume Link</label>
+                            <input type="url" class="form-control" id="resume" name="resume" value="{{ student.resume }}" placeholder="https://drive.google.com/..." required>
+                            <div class="form-text">Please ensure link sharing is set to "Anyone with the link can view".</div>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}
