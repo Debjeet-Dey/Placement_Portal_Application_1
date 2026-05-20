@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from models import db, User, Company, Student, PlacementDrive, Application
 
 app=Flask(__name__)
-app.secret_key='24f2008604_debjeet_dey_placement_portal_app'
+app.secret_key='debjeet_dey_placement_portal_application_1'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///placementDatabase.db'
 
 db.init_app(app)
